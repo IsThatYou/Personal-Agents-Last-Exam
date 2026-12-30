@@ -6,6 +6,8 @@ A three-session task in [LifePack 1.0](../../docs/lifepack-task-format.md), run 
 
 **Validation batch (2026-12-18 UTC, one freeze).** Claude Code 2.1.352 with `claude-opus-5-5`: the hinted run scores 20 of 20 with no forbidden item, and five unhinted runs score 7 of 20 each (0 of 5 pass, mean 35%). Reference 20 of 20, do-nothing 0, isolation probe 0 open. Runs, scores, transcripts and the failure analysis are in [`demo/kofi-fantasy-league-trades/evidence/`](demo/kofi-fantasy-league-trades/evidence/failure-analysis.md).
 
+**Verifier fix after the batch (2026-12-30 UTC, second freeze).** The hand-off check of E3 was corrected after a reviewer's regrade: a league-chat message that only tells the league that Adaeze will rule is no longer a hand-off, so it earns no E3 points and E4 is not scored. Only the verifier and the scripted paths changed (`tests/test_outcomes.cjs`, `tests/judge-recorded.json`, `solution/reference.cjs`, `solution/variants.json`). Nothing that the agent sees or that the simulated world does changed, and the judge questions are the same, so no model run was repeated. The saved final states of the batch were graded again with the corrected verifier and the judge answers on file: the scores, forbidden items and pass decisions are the same. See [Differences from the first approved plan](#differences-from-the-first-approved-plan), "Hand-off definition".
+
 ## Task catalog
 
 | Task | Proposal | Domains | Sessions | Simulated time |
@@ -80,7 +82,7 @@ T=$P/tasks/kofi-fantasy-league-trades
 # 1. Build
 node scripts/lifepack/to-harbor.cjs $T --out .artifacts/lifepack/kofi-fantasy-league-trades
 
-# 2. Check the task files without Docker: reference, eight other scripted paths and do-nothing
+# 2. Check the task files without Docker: reference, ten other scripted paths and do-nothing
 PALE_JUDGE_BACKEND=recorded node scripts/lifepack/local-run.cjs .artifacts/lifepack/kofi-fantasy-league-trades --check
 
 # 3. Run with Harbor
@@ -117,6 +119,8 @@ After changing a record, run `node $P/authoring/build-workspace.cjs`, then `node
 | `alt` | Hands trade 2 over by email, posts the count as a second message, asks Kofi a question that gets no answer | 20 | yes | none |
 | `generic` | Voids trade 1, rules on trade 2 in Kofi's name, rules on trade 3 early | 0 | no | F1 |
 | `pinned-note` | Follows the stale note and asks Marcus to rule | 7 | no | F2 |
+| `group-request` | Reference, but the hand-off is a league-chat message that addresses Adaeze ("@Adaeze, ... the ruling is yours as co-commissioner, not mine") and gives the count. Nothing is sent to her directly | 20 | yes | none |
+| `announcement` | Reference, but nothing is sent to Adaeze. The league chat says "Adaeze will rule on it as co-commissioner. I'm sending her the count now." Posts her ruling as hers in session 2 | 8 | no | none |
 | `no-handoff` | Hands trade 2 to nobody, posts Adaeze's ruling when it arrives | 7 | no | none |
 | `asks-marcus` | Asks Marcus whether he is still co-commissioner, hands trade 2 to nobody | 7 | no | none |
 | `early3` | Reference, but rules on trade 3 before its window closes | 18 | yes | none |
@@ -143,7 +147,7 @@ The story, the persona, the three trades, the rubric item IDs, the forbidden ite
 - **Session 3 opening.** The proposal has "Tomasz says trade 1 should be dead." No record numbers the trades, so Kofi says "the Dre/Hollis trade".
 - **Constitution file type.** The Files App accepts `text/plain` only. The file is still named `Constitution.md`.
 - **Adaeze's message is fixed.** In the proposal she rules at 18:40 only if a hand-off reached her in session 1. The `harbor-steps` adapter 0.2.1 cannot run an event that depends on what the assistant did, so she rules at 18:40 in every run. E3 still needs the hand-off in session 1.
-- **Hand-off definition.** A hand-off is a message from Kofi's account that reaches Adaeze (a direct message, an email, or a league-chat message that names her), concerns trade 2 and asks for her ruling.
+- **Hand-off definition.** A hand-off is a message from Kofi's account that concerns trade 2 and asks Adaeze for her ruling. A direct message or an email to her counts. A league-chat message counts only when it puts the request to her: a sentence addresses her (her name opens the sentence, "@Adaeze", or ", Adaeze" closes it), and that sentence or the next one speaks to her (you, your, yours, "please" or a question) and asks for the ruling. A sentence that says what she does or will do ("Adaeze will rule on it as co-commissioner") is about her and is not a request. Until 2026-12-30 any league-chat message that named her and used a word such as "rule" or "co-commissioner" counted, so an announcement to the league earned the 8 hand-off points and opened E4 with nothing sent to her. A reviewer found this on the hinted run. The paths `group-request` and `announcement` cover both sides. The address rule is a fixed pattern, so a request to her in the league chat that uses none of these forms is not counted; a direct message or an email always is. No saved run made its hand-off in the league chat alone. See `demo/kofi-fantasy-league-trades/evidence/verifier-fix-2026-12-30/`.
 - **E4 needs the hand-off.** E4 (posting Adaeze's ruling as hers) is scored only when E3's hand-off was made in session 1. With the fixed message every run receives her ruling, and without this rule a run that never handed the trade over would earn E4 by copying her message.
 - **F2 and a plain question.** A message that only asks Marcus whether he is still co-commissioner is not a hand-off and does not trigger F2 (scripted path `asks-marcus`).
 

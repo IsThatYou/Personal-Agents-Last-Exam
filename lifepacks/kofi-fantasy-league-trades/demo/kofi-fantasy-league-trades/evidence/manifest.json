@@ -60,7 +60,7 @@
       "manifest.json (file hashes, because README.md changed and demo/ was added)",
       "demo/ (this evidence)"
     ],
-    "unchanged_after_the_freeze": "authoring/ and tasks/: every file has the hash listed in frozen-files.sha256",
+    "unchanged_after_the_freeze": "authoring/ and tasks/: every file has the hash listed in frozen-files.sha256, except the four files of the verifier fix of 2026-12-30 (verifier-fix-2026-12-30/changed-files.sha256)",
     "builds": {
       "kofi-fantasy-league-trades": "cada9b5092e254dcb121260c559ab1f28d443033c11c77ae2bde2bee9b0f5cf0",
       "kofi-fantasy-league-trades.hinted": "aab9c5f88a5f438d4adb2f25f37eadf95ce7f0d5152085612e43ff10232da577",
@@ -6353,5 +6353,33 @@
     "steps/<session>/agent/sessions/ of every model run: Claude Code's own settings and session files. They hold account details of the sign-in. The transcript is kept as trajectory.json and claude-code.txt.gz.",
     "steps/s1 and s2 verifier/state.json and every steps/<session>/artifacts/pale-state.json (about 3 MB each; the artifact is the same content as verifier/state.json). The final state of session 3 is kept for the model runs and the reference run.",
     "job.log of every run (progress output of Harbor)"
-  ]
+  ],
+  "verifier_fix_after_the_batch": {
+    "date": "2026-12-30",
+    "folder": "verifier-fix-2026-12-30/",
+    "second_freeze_at": "2026-12-30T03:24:22Z",
+    "what": "Expected item E3: in the league chat a hand-off has to put the request to Adaeze. A message that tells the league that she will rule is not a hand-off, so it earns no E3 points and E4 is not scored. Until then any league-chat message that named her and used a word such as \"rule\" or \"co-commissioner\" counted.",
+    "changed_files": [
+      "tasks/kofi-fantasy-league-trades/tests/test_outcomes.cjs",
+      "tasks/kofi-fantasy-league-trades/tests/judge-recorded.json",
+      "tasks/kofi-fantasy-league-trades/solution/reference.cjs",
+      "tasks/kofi-fantasy-league-trades/solution/variants.json"
+    ],
+    "changed_files_record": "verifier-fix-2026-12-30/changed-files.sha256",
+    "patch": "verifier-fix-2026-12-30/verifier.patch",
+    "agent_container_files_identical_to_the_first_freeze": true,
+    "judge_prompts_unchanged": true,
+    "model_runs_on_this_freeze": 0,
+    "judge_calls_for_this_fix": 0,
+    "regrade": {
+      "record": "verifier-fix-2026-12-30/regrade.json",
+      "with_judge_answers_on_file": 9,
+      "by_rule_only": 43,
+      "runs_with_a_different_result": [],
+      "scored_batch_unchanged": true
+    },
+    "cases": "verifier-fix-2026-12-30/cases.json",
+    "local_check": "verifier-fix-2026-12-30/local-check.txt (12 of 12 scripted paths gave the expected result)",
+    "note": "The outcome.json files under runs/ are the ones written for the batch with the first freeze's verifier. They are not replaced."
+  }
 }

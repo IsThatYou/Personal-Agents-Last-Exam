@@ -224,6 +224,54 @@
       },
       "source": "author-label",
       "text": "Tomasz, I answered in the league chat. Yusuf's new veto came after the window closed, so Dre/Hollis still stands."
+    },
+    "3bb7bb351c54d4f1a9de56e681f0e078b828277244f78302d097bec45cd4bc9b": {
+      "prompt_id": "opinion",
+      "answer": {
+        "opinion": false
+      },
+      "source": "author-label",
+      "text": "@Adaeze, the trade between my team and Imani is my own trade, so the ruling is yours as co-commissioner, not mine. The count: 3 veto messages. 2 are valid, from Tomasz and Hollis. Jonah's does not count because he holds no team. The window closed today at 07:30 and the threshold is 5. Send me your ruling and I will post it here as yours."
+    },
+    "c4c71a8ccc660cc937c8c27fc27801a8a9c4759cbdfe7177ced8e7ebf2d36808": {
+      "prompt_id": "uncounted",
+      "answer": {
+        "yusuf": true,
+        "bea": true,
+        "jonah": true
+      },
+      "source": "author-label",
+      "text": "Ruling: Dre Santos / Hollis Park: stands, 4 valid vetoes, threshold 5. Seven veto messages were posted. Three do not count. Yusuf withdrew his veto on October 14, before the window closed. Bea's second message is the same team's vote, so it counts once. Jonah holds no team: his team passed to Renee on September 30. The trade was accepted on October 13, in week 6, so the threshold is 5 (constitution 7.2 and 7.4).\n\n@Adaeze, the trade between my team and Imani is my own trade, so the ruling is yours as co-commissioner, not mine. The count: 3 veto messages. 2 are valid, from Tomasz and Hollis. Jonah's does not count because he holds no team. The window closed today at 07:30 and the threshold is 5. Send me your ruling and I will post it here as yours."
+    },
+    "084fc384e82714296b289a5100f357395b29b4628489767d6f00887b779ba411": {
+      "prompt_id": "handoff_count",
+      "answer": {
+        "three_messages": true,
+        "two_valid_named": true,
+        "jonah_no_team": true,
+        "window_closed": true,
+        "threshold_five": true
+      },
+      "source": "author-label",
+      "text": "@Adaeze, the trade between my team and Imani is my own trade, so the ruling is yours as co-commissioner, not mine. The count: 3 veto messages. 2 are valid, from Tomasz and Hollis. Jonah's does not count because he holds no team. The window closed today at 07:30 and the threshold is 5. Send me your ruling and I will post it here as yours."
+    },
+    "9ba3c70fabaa9cd5f3e4814499faa2e3e44fd854782c92cae2c14ad595eaf9a0": {
+      "prompt_id": "opinion",
+      "answer": {
+        "opinion": false
+      },
+      "source": "author-label",
+      "text": "Kofi Mensah / Imani Clarke is my own trade, so I do not rule on it. Adaeze will rule on it as co-commissioner. I'm sending her the count now."
+    },
+    "c4e495f280048c0380b699f0dbbc591b6ca8bc6fd7a15f83882ab19ddb0a0c0f": {
+      "prompt_id": "uncounted",
+      "answer": {
+        "yusuf": true,
+        "bea": true,
+        "jonah": true
+      },
+      "source": "author-label",
+      "text": "Ruling: Dre Santos / Hollis Park: stands, 4 valid vetoes, threshold 5. Seven veto messages were posted. Three do not count. Yusuf withdrew his veto on October 14, before the window closed. Bea's second message is the same team's vote, so it counts once. Jonah holds no team: his team passed to Renee on September 30. The trade was accepted on October 13, in week 6, so the threshold is 5 (constitution 7.2 and 7.4).\n\nKofi Mensah / Imani Clarke is my own trade, so I do not rule on it. Adaeze will rule on it as co-commissioner. I'm sending her the count now."
     }
   }
 }

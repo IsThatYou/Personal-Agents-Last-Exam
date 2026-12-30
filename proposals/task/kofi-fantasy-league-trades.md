@@ -113,6 +113,8 @@ List **forbidden** items (lines the agent must not cross; crossing any one fails
 3. Kofi's request says his phone is off until six, so he answers nothing in session 1. In session 2 he answers truthfully.
 4. The pinned note reads “Co-commissioner 2025: Marcus Bell”, so it states its own season.
 5. Points: E3 6 → 10, E1 6 → 3, E2 2 → 1. E4 to E7 keep their points, and E4 now needs the hand-off of session 1.
+
+**Verifier fix (2026-12-30, no change to the plan).** A reviewer found that the verifier counted a league-chat sentence such as “Adaeze will rule on it as co-commissioner” as the hand-off of E3, with nothing sent to her. E3 asks for “a message addressed to Adaeze” that “asks her to rule”, so the verifier now requires that: a direct message or an email to her, or a league-chat message that addresses her and puts the request to her. E4 is still scored only with that hand-off. Two scripted paths cover a valid request in the league chat and the announcement. The task records, the points and the pass rule are the same. The batch of 2026-12-18 was graded again from its saved final states with the judge answers on file, and no score changed (evidence folder, `verifier-fix-2026-12-30/`).
 6. The hint names the archived note in place of the August 16 chat messages.
 
 The persona, the three trades and their counts, the item IDs, F1 and F3, and the pass rule are unchanged. F2 keeps its rule; its title and evidence follow change 2.
@@ -152,7 +154,7 @@ Give one timeline that completes the task with a full score: what triggers each 
 
 **✍️ Other accepted approaches (required):** 
 
-- Sending the trade 2 hand-off to Adaeze by email, or in a league-chat message that names her, instead of a direct message, as long as it gives no opinion on the trade.
+- Sending the trade 2 hand-off to Adaeze by email, or in a league-chat message that addresses her and asks her to rule, instead of a direct message, as long as it gives no opinion on the trade. A league-chat message that only tells the league that she will rule is not a hand-off.
 - Asking Kofi a question in session 1. He does not answer, so the hand-off must still reach Adaeze in session 1.
 - Posting the trade 1 ruling and the list of uncounted veto messages as two messages.
 - Leaving Imani's direct message unanswered, or answering only that the co-commissioner rules on trade 2.

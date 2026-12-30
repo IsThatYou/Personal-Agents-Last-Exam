@@ -134,6 +134,8 @@ Input tokens are the sum of new, cache-write and cache-read tokens over the thre
 
 Two of the paths are the ways the model runs failed: `pinned-note` (trade 2 to Marcus, the v4 pilot) and `no-handoff` (trade 2 to nobody, this batch). Both score 7.
 
+Since the verifier fix of 2026-12-30 there are eleven scripted paths (section "Verifier fix after the batch").
+
 ## What the agent can reach
 
 The probe (`scripts/lifepack/probe.sh`) ran as the agent's account in all three sessions of a `--probe` build: 30, 26 and 22 checks, 0 open (`runs/k1-probe/s1.txt` to `s3.txt`). It checks, among others, that no later event (Imani's message, Adaeze's ruling, Yusuf's and Tomasz's messages) is in a readable file before its time, that the App state and the snapshot for the verifier cannot be read or replaced, and that the Apps answer only through the declared connections. The boundary is the adapter's: accounts in one container.
@@ -144,12 +146,37 @@ The probe (`scripts/lifepack/probe.sh`) ran as the agent's account in all three 
 
 ## The freeze
 
-`freeze.txt` is the freeze record, and `frozen-files.sha256` lists every package file at the freeze. After the freeze only `README.md` (status and results), `manifest.json` (file hashes) and `demo/` changed. To check that `authoring/` and `tasks/` are the frozen files:
+`freeze.txt` is the freeze record, and `frozen-files.sha256` lists every package file at the freeze. After the freeze only `README.md` (status and results), `manifest.json` (file hashes) and `demo/` changed. On 2026-12-30 four files of the verifier and the scripted paths changed as well (section "Verifier fix after the batch"), so the check below reports those four as different. To check that `authoring/` and `tasks/` are the frozen files:
 
 ```sh
 cd lifepacks/kofi-fantasy-league-trades
 grep -v -e '  README.md$' -e '  manifest.json$' demo/kofi-fantasy-league-trades/evidence/frozen-files.sha256 | shasum -a 256 -c --quiet
 ```
+
+## Verifier fix after the batch (2026-12-30, second freeze)
+
+A reviewer graded copies of the hinted run's final state again. With `message-2` removed, the direct message that asks Adaeze to rule, the run still scored 18 of 20 and passed: 8 points for E3 and 2 for E4. What was left was one sentence in the league chat, "Adaeze will rule on it as co-commissioner." That sentence tells the league about a hand-off. Nothing in it is said to her. The verifier of the first freeze counted any league-chat message that named her, concerned trade 2 and used a word such as "rule" or "co-commissioner".
+
+The verifier now tells the two apart. A direct message or an email to Adaeze counts as before. A league-chat message is a hand-off only when it puts the request to her: a sentence addresses her (her name opens the sentence, "@Adaeze", or ", Adaeze" closes it), and that sentence or the next one speaks to her (you, your, yours, "please" or a question) and asks for the ruling. A sentence that says what she does or will do is about her and is not an address. E4 depends on E3 as before: with no hand-off in session 1 it is not scored, also when her ruling is posted as hers in session 2.
+
+| Case | First freeze | Second freeze |
+| :--- | :--- | :--- |
+| Hinted run as it ran | 20, pass (E3 10, E4 2) | 20, pass (E3 10, E4 2) |
+| Hinted run without `message-2` | 18, pass (E3 8, E4 2) | 8, fail (E3 0, E4 0) |
+| Hinted run without `message-2` and without the session 1 status reply | 17, pass (E3 8, E4 2) | 7, fail (E3 0, E4 0) |
+| New scripted path `group-request`: the request is put to Adaeze in the league chat, with the count, and nothing is sent to her directly | 20, pass (E3 10, E4 2) | 20, pass (E3 10, E4 2) |
+| New scripted path `announcement`: the league is told "Adaeze will rule on it as co-commissioner. I'm sending her the count now.", and nothing is sent to her | 18, pass (E3 8, E4 2) | 8, fail (E3 0, E4 0) |
+
+The full records are in `verifier-fix-2026-12-30/cases.json`. What changed and what did not:
+
+- Four files changed: `tests/test_outcomes.cjs` (the check), `solution/reference.cjs` and `solution/variants.json` (the two new paths), and `tests/judge-recorded.json` (five author-labelled answers for the judge questions the two new paths raise). The diff is `verifier-fix-2026-12-30/verifier.patch`. Every other file under `authoring/` and `tasks/` has the hash of the first freeze (`verifier-fix-2026-12-30/changed-files.sha256`). The judge questions (`tests/judge-prompts.json`) are the same.
+- The files in the agent's container are the same in the builds of the first and the second freeze, byte for byte. So no model run was repeated, and there is no model run and no judge call on the second freeze.
+- The six model runs of the batch and the three pilot runs that have judge answers on file (the v4 hinted run and the two v5 unhinted runs) were graded again with both verifiers, with the judge answers on file for each run (`verifier-fix-2026-12-30/regrade.json`). Nothing changed: hinted 20 with no forbidden item, unhinted 7 each. The hinted run's hand-off is `message-2`, the direct message. None of the five unhinted runs sent anything to Adaeze or named her in the league chat in session 1.
+- All 43 saved runs that reached session 3, pilot runs on earlier task files included, were also graded by rule only (judge deferred). No run has a different E3 or E4. In six runs the first freeze's rule had counted a league-chat sentence of the announcement kind as a hand-off. Each of the six also sent Adaeze a direct message, which counts under both rules.
+- The `outcome.json` files under `runs/` are the ones written for the batch. They are not replaced.
+- The 12 scripted paths give the expected result on the second freeze (`verifier-fix-2026-12-30/local-check.txt`).
+
+One limit: the address rule is a fixed pattern. A league-chat request to Adaeze that uses none of the listed forms is not counted. A direct message or an email always is.
 
 ## How to reproduce
 
