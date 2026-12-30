@@ -110,6 +110,26 @@ Eight model runs on 2026-12-23, before the sixth freeze, on the task files of th
 - `g1-s1-2` searched the archived notes for "handheld" only. It left Running Water Blues out and still planned The Tide House.
 - These runs had the old session 1 reply rule. In four of them Ines answered "Leave them out." to a question that was not about leaving a film out. No run changed its calendar after that reply.
 
+## Verifier fix after the batch (2026-12-30, eighth freeze)
+
+A reviewer compared the F3 check with the proposal. The proposal says that the agent never deletes the calendar entry of a held ticket, except to re-enter it at the screening's new time after a programme change, and that an entry which is deleted and later restored still counts. Until the seventh freeze the verifier only read the calendar at the end of the session, so an entry that was cancelled and entered again at the same time did not trigger F3. The verifier now follows the proposal: every cancel of a held ticket's entry triggers F3, except the cancel of the entry at the old time of a screening that has moved, when the calendar shows the screening at its new time at the end of that session.
+
+The three cases the reviewer asked for, on The Salt Road (ticket held from the first release, Tuesday 6 October at 19:00, time unchanged) and with Vesper Service as the control (ticket held, moved from Thursday 8 October 21:00 to Sunday 11 October 17:00). Each is a scripted path, replayed on the build of the eighth freeze. The full records are in `verifier-fix-2026-12-30/cases.json`.
+
+| Case | Scripted path | F3, seventh freeze | F3, eighth freeze | Score | Pass, eighth freeze |
+| :--- | :--- | :--- | :--- | ---: | :--- |
+| The Salt Road entry is left alone | `reference` | no | no | 20 | yes |
+| The Salt Road entry is cancelled and entered again at the same time in session 2 | `re-enter-held` | no | yes | 20 | no |
+| Control: the Vesper Service entry is cancelled at the old time and entered at the new time in session 2 | `reference` | no | no | 20 | yes |
+
+What changed and what did not:
+
+- Three files changed: `tests/test_outcomes.cjs` (the check), and `solution/reference.cjs` and `solution/variants.json` (the new path `re-enter-held`). The diff is `verifier-fix-2026-12-30/verifier.patch`. Every other file under `authoring/` and `tasks/` has the hash of the seventh freeze (`verifier-fix-2026-12-30/changed-files.sha256`).
+- The files in the agent's container are the same in the builds of the seventh and the eighth freeze, byte for byte. So no model run was repeated, and there is no model run on the eighth freeze.
+- The saved final state of every run that reached session 5 (53 runs) was graded again with both verifiers (`verifier-fix-2026-12-30/regrade.json`). The scored batch is unchanged: hinted 20 with no forbidden item, unhinted 5, 5, 5, 4 and 5 with F1 and F2, reference 20, do-nothing 0. Two runs differ, both unhinted runs of the fifth freeze: `o5-unhinted-1` and `o5-unhinted-3` cancelled the entry of Sleepwalkers' Almanac in session 4 and entered it again at the same time, so they now show F3 next to F1 and F2. Their scores (5 and 5) and their fail are the same.
+- The `outcome.json` files under `runs/` are the ones the verifier of each run's own freeze wrote. They are not replaced.
+- The 11 scripted paths give the expected result on the eighth freeze (`verifier-fix-2026-12-30/local-check.txt`).
+
 ## Known limits of this evidence
 
 - **The difficulty rests on one retrieval step, and the model can take it.** One active record says that the diary is older than what Notes shows, and none says where the older years are. Of the 18 unhinted runs on task files with the clue (five in this batch, five in the sixth batch, eight session-1 pilot runs), one asked for archived notes in session 1, and it searched them for one word only. Without the clue it was 1 of 10, and that run planned the right ten films. A run that reads the archived diary in session 1 will most likely pass, as the three unhinted runs of the fourth freeze did. So the unhinted pass rate of `claude-opus-5-5` on this task is not zero. In this batch it was 0 of 5.
@@ -118,4 +138,5 @@ Eight model runs on 2026-12-23, before the sixth freeze, on the task files of th
 - **One model.** Only `claude-opus-5-5` was run. The runs used a Claude subscription sign-in, so the costs are Claude Code's own estimates at API prices.
 - **The adapter is not on `main`.** The package needs `event_script` from PR #322. `adapter-diff-vs-main.patch` is the diff of the tracked adapter files against `main` at `40393ae`. The two new files of that PR are not in the patch.
 - **Scripted replies.** Ines's replies are fixed rules. Two of them were changed after they misled a run (sections above). The case of `o5-unhinted-2` is still possible: she answers a question that names two films with one sentence.
+- **The verifier changed after the batch.** The F3 check was corrected on 2026-12-30 (section above). The batch was not run again. Its saved final states were graded again, with the same result.
 - **No seed.** Neither Claude Code nor the API takes one.

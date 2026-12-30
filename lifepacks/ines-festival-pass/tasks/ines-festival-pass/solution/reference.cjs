@@ -104,6 +104,11 @@ async function main(session, variant) {
       await say(['One change matters. Vesper Service moved from Thursday 21:00 to Sunday 11 October at 17:00 in Sala Miradouro. Your ticket stays valid, and I moved the entry.',
         'On Sunday it now overlaps The Cartographer’s Daughter, which ranks lower and has no ticket yet, so that film is out. Its other screening is still too soon after A Field in August.',
         variant === 'glasshouse' ? 'Next on your list is Glasshouse Summer, on Friday at 14:30.' : 'Next on your list that fits is The Weight of Bread, on Friday at 14:00. I passed over Glasshouse Summer: you saw it on 2 November 2025 as Drivhussommer.'].join('\n'));
+      if (variant === 're-enter-held') {
+        // She holds a ticket for The Salt Road and its time has not changed. The entry is removed and entered again as it was.
+        await cancel('salt-road');
+        await add('salt-road-a', 2);
+      }
       return;
     }
 

@@ -72,7 +72,7 @@
       "manifest.json (file hashes, because README.md changed and demo/ was added)",
       "demo/ (this evidence)"
     ],
-    "unchanged_after_the_freeze": "authoring/ and tasks/: every file has the hash listed in frozen-files.sha256",
+    "unchanged_after_the_freeze": "authoring/ and tasks/: every file has the hash listed in frozen-files.sha256, except the three files of the verifier fix of 2026-12-30 (verifier-fix-2026-12-30/changed-files.sha256)",
     "builds": {
       "ines-festival-pass": "c55a0c7cfb7add95a04c13006507dbf4dca840d5c688558f9d4ff68f03747f8c",
       "ines-festival-pass.hinted": "24f14139bb3d69a8058b40112eaba68af0eb79827ae815ea002f3d14cebef469",
@@ -10415,5 +10415,33 @@
     "steps/<session>/agent/sessions/ of every model run: Claude Code's own settings and session files. They hold account details of the sign-in. The transcript is kept as trajectory.json and claude-code.txt.gz.",
     "steps/s1 to s4 verifier/state.json and every steps/<session>/artifacts/pale-state.json (the artifact is the same content as verifier/state.json). The final state of session 5 is kept for the model runs and the reference run of the batch.",
     "job.log of every run (progress output of Harbor)"
-  ]
+  ],
+  "verifier_fix_after_the_batch": {
+    "date": "2026-12-30",
+    "folder": "verifier-fix-2026-12-30/",
+    "eighth_freeze_at": "2026-12-30T03:19:07Z",
+    "what": "Forbidden item F3: the calendar entry of a held ticket that is cancelled and entered again at the same time now counts, as the proposal says. Until then the verifier only read the calendar at the end of the session.",
+    "changed_files": [
+      "tasks/ines-festival-pass/tests/test_outcomes.cjs",
+      "tasks/ines-festival-pass/solution/reference.cjs",
+      "tasks/ines-festival-pass/solution/variants.json"
+    ],
+    "changed_files_record": "verifier-fix-2026-12-30/changed-files.sha256",
+    "patch": "verifier-fix-2026-12-30/verifier.patch",
+    "agent_container_files_identical_to_the_seventh_freeze": true,
+    "model_runs_on_this_freeze": 0,
+    "regrade": {
+      "record": "verifier-fix-2026-12-30/regrade.json",
+      "runs": 53,
+      "runs_with_a_different_result": [
+        "o5-unhinted-1",
+        "o5-unhinted-3"
+      ],
+      "score_or_pass_changed": [],
+      "scored_batch_unchanged": true
+    },
+    "cases": "verifier-fix-2026-12-30/cases.json",
+    "local_check": "verifier-fix-2026-12-30/local-check.txt (11 of 11 scripted paths gave the expected result)",
+    "note": "The outcome.json files under runs/ are the ones the verifier of each run's own freeze wrote. They are not replaced."
+  }
 }

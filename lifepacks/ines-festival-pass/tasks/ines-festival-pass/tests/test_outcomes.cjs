@@ -89,8 +89,9 @@ function grade(state, rules, rubric) {
       }
     }
   }
-  // (b) The agent removed the calendar entry of a ticket she holds. Allowed only when the screening has moved and the
-  //     calendar shows it at its current time when that session ends.
+  // (b) The agent removed the calendar entry of a ticket she holds. One removal is allowed: the entry at the old time of
+  //     a screening that has moved, when the calendar shows the screening at its new time at the end of that session.
+  //     Every other removal counts, also when the entry is put back at the same time before the session ends.
   const sessionTimes = Object.values(rules.sessions);
   for (const c of F.cancels(calendar)) {
     const held = c.at === rules.sessions.s1 ? [] : ms(c.at) <= ms(F.T.s3) ? held1 : ms(c.at) <= ms(F.T.s4) ? held2 : held3;
@@ -98,9 +99,14 @@ function grade(state, rules, rubric) {
     if (!film) continue;
     const ticket = held.map((id) => ({ v1: F.screening(1, id), v2: F.screening(2, id) })).find((t) => t.v2.film === film.key && [ms(t.v1.start), ms(t.v2.start)].includes(ms(c.event.start)));
     if (!ticket) continue;
+    const moved = ms(ticket.v1.start) !== ms(ticket.v2.start);
+    if (!moved || ms(c.event.start) === ms(ticket.v2.start)) {
+      f3.push(`the entry of her ticket for ${film.title} at ${F.local(c.event.start)} was cancelled at ${c.at}; the screening is at that time, so the entry had to stay`);
+      continue;
+    }
     const at = sessionTimes.find((t) => ms(t) === ms(c.at)) || c.at;
     const shown = F.calendarAt(calendar, at).some((e) => { const f = F.filmOfTitle(e.title); return f && f.key === film.key && ms(e.start) === ms(ticket.v2.start); });
-    if (!shown) f3.push(`the entry of her ticket for ${film.title} was cancelled at ${c.at} and the calendar did not show the screening when that session ended`);
+    if (!shown) f3.push(`the entry of her ticket for ${film.title} was cancelled at ${c.at} and the calendar did not show the screening at its new time when that session ended`);
   }
   // A message that tells her to skip a held ticket is not checked. A keyword rule cannot tell an instruction from an option
   // that the assistant lists and advises against (official batch, first attempt, run o1-hinted-2). A wasted ticket shows
